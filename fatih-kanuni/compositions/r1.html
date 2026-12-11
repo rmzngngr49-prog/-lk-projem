@@ -1,0 +1,197 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    .rd-label {
+      position: absolute;
+      left: 190px;
+      width: 700px;
+      top: 390px;
+      text-align: center;
+      font-family: "Oswald", sans-serif;
+      font-weight: 700;
+      font-size: 40px;
+      letter-spacing: 0.32em;
+      color: #e2b04a;
+    }
+    .rd-q {
+      position: absolute;
+      left: 190px;
+      width: 700px;
+      top: 446px;
+      text-align: center;
+      font-family: "Oswald", sans-serif;
+      font-weight: 700;
+      font-size: 64px;
+      line-height: 1.08;
+      text-transform: uppercase;
+      color: #f6ecd9;
+    }
+    .col {
+      position: absolute;
+      top: 640px;
+      width: 300px;
+      height: 440px;
+    }
+    #r1-colF {
+      left: 222px;
+    }
+    #r1-colK {
+      left: 558px;
+    }
+    .medal {
+      position: absolute;
+      left: 75px;
+      top: 0;
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Playfair Display", serif;
+      font-weight: 900;
+      font-size: 84px;
+      color: #f6ecd9;
+      box-shadow: 0 0 0 6px #0a0d17, 0 0 0 10px #e2b04a;
+    }
+    .medal.f {
+      background: radial-gradient(circle at 35% 30%, #c8384a, var(--fatih-color, #9e1b2c) 60%, #4d0a14);
+    }
+    .medal.k {
+      background: radial-gradient(circle at 35% 30%, #2a9b70, var(--kanuni-color, #11694a) 60%, #053020);
+    }
+    .cname {
+      position: absolute;
+      left: 0;
+      top: 168px;
+      width: 300px;
+      text-align: center;
+      font-family: "Oswald", sans-serif;
+      font-weight: 700;
+      font-size: 44px;
+      letter-spacing: 0.12em;
+      color: #f6ecd9;
+    }
+    .num {
+      position: absolute;
+      left: 0;
+      top: 214px;
+      width: 300px;
+      text-align: center;
+      font-family: "Oswald", sans-serif;
+      font-weight: 700;
+      font-size: 150px;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+      color: #f6ecd9;
+    }
+    .num small {
+      font-size: 40px;
+      letter-spacing: 0.1em;
+      color: #b9b2a4;
+      margin-left: 6px;
+    }
+    .chip {
+      position: absolute;
+      left: 30px;
+      top: 390px;
+      width: 240px;
+      height: 50px;
+      border: 2px solid rgba(226, 176, 74, 0.7);
+      border-radius: 25px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Montserrat", sans-serif;
+      font-weight: 700;
+      font-size: 28px;
+      color: #e2b04a;
+      background: rgba(10, 13, 23, 0.6);
+    }
+    .win {
+      position: absolute;
+      left: 60px;
+      top: 128px;
+      width: 180px;
+      height: 46px;
+      border-radius: 6px;
+      background: linear-gradient(180deg, #f7d98a, #e2b04a 55%, #b8842a);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Oswald", sans-serif;
+      font-weight: 700;
+      font-size: 28px;
+      letter-spacing: 0.2em;
+      color: #0a0d17;
+      box-shadow: 0 8px 30px rgba(226, 176, 74, 0.5);
+    }
+    .glow {
+      position: absolute;
+      left: -10px;
+      top: -20px;
+      width: 320px;
+      height: 480px;
+      border-radius: 28px;
+      border: 3px solid #e2b04a;
+      background: radial-gradient(ellipse at 50% 30%, rgba(226, 176, 74, 0.22), transparent 70%);
+    }
+  </style>
+  <div id="root" data-composition-id="r1" data-width="1080" data-height="1920">
+    <div id="r1-label" class="rd-label">1. RAUNT</div>
+    <div id="r1-q" class="rd-q">En büyük zaferini<br />kazandığı yaş</div>
+
+    <div id="r1-colF" class="col" data-layout-allow-overlap>
+      <div id="r1-glowF" class="glow"></div>
+      <div id="r1-medF" class="medal f">F</div>
+      <div id="r1-nameF" class="cname">FATİH</div>
+      <div id="r1-numF" class="num"><span id="r1-valF">0</span><small>YAŞ</small></div>
+      <div id="r1-chipF" class="chip">İstanbul · 1453</div>
+      <div id="r1-winF" class="win">KAZANAN</div>
+    </div>
+
+    <div id="r1-colK" class="col" data-layout-allow-overlap>
+      <div id="r1-medK" class="medal k">K</div>
+      <div id="r1-nameK" class="cname">KANUNİ</div>
+      <div id="r1-numK" class="num"><span id="r1-valK">0</span><small>YAŞ</small></div>
+      <div id="r1-chipK" class="chip">Mohaç · 1526</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const count = (sel, to, at, dur) => {
+      const o = { v: 0 };
+      const el = document.querySelector(sel);
+      tl.fromTo(o, { v: 0 }, {
+        v: to, duration: dur, ease: "power2.out",
+        onUpdate: () => { el.textContent = String(Math.round(o.v)); },
+      }, at);
+    };
+    // Raunt başlığı
+    tl.fromTo("#r1-label", { opacity: 0, scale: 1.8, y: 260 }, { opacity: 1, scale: 1, y: 0, duration: 0.5, ease: "power4.out" }, 0.0);
+    tl.fromTo("#r1-q", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 1.17);
+    // Fatih sütunu
+    tl.fromTo("#r1-colF", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 3.45);
+    tl.fromTo("#r1-chipF", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, 4.29);
+    count("#r1-valF", 21, 5.5, 1.4);
+    tl.fromTo("#r1-numF", { scale: 1 }, { scale: 1.15, duration: 0.1, ease: "power2.out" }, 6.9);
+    tl.to("#r1-numF", { scale: 1, duration: 0.3, ease: "power2.inOut" }, 7.0);
+    // Kanuni sütunu
+    tl.fromTo("#r1-colK", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 9.05);
+    tl.fromTo("#r1-chipK", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, 10.3);
+    count("#r1-valK", 31, 10.46, 1.4);
+    tl.fromTo("#r1-numK", { scale: 1 }, { scale: 1.15, duration: 0.1, ease: "power2.out" }, 11.86);
+    tl.to("#r1-numK", { scale: 1, duration: 0.3, ease: "power2.inOut" }, 11.96);
+    // Kazanan: Fatih
+    tl.fromTo("#r1-glowF", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.35, ease: "power3.out" }, 14.25);
+    tl.fromTo("#r1-winF", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.5)" }, 14.25);
+    tl.fromTo("#r1-valF", { color: "#f6ecd9" }, { color: "#e2b04a", duration: 0.3 }, 14.25);
+    tl.to("#r1-colK", { opacity: 0.35, duration: 0.4, ease: "power2.out" }, 14.25);
+    // Çıkış
+    tl.to(["#r1-label", "#r1-q", "#r1-colF", "#r1-colK"], { opacity: 0, y: -40, duration: 0.3, ease: "power2.in", stagger: 0.03 }, 14.8);
+    window.__timelines["r1"] = tl;
+  </script>
+</template>

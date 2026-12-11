@@ -1,0 +1,117 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    .ct-half {
+      position: absolute;
+      left: 0;
+      width: 1080px;
+    }
+    #ct-top {
+      top: 0;
+      height: 780px;
+      background: linear-gradient(180deg, #5c0d18 0%, var(--fatih-color, #9e1b2c) 100%);
+    }
+    #ct-bot {
+      top: 780px;
+      height: 1140px;
+      background: linear-gradient(180deg, var(--kanuni-color, #11694a) 0%, #06321f 100%);
+    }
+    .ct-name {
+      position: absolute;
+      left: 0;
+      width: 1080px;
+      text-align: center;
+      font-family: "Oswald", sans-serif;
+      font-weight: 700;
+      color: #f6ecd9;
+      letter-spacing: 0.02em;
+      line-height: 1;
+      text-shadow: 0 10px 40px rgba(0, 0, 0, 0.45);
+    }
+    #ct-fatih {
+      top: 390px;
+      font-size: 170px;
+    }
+    #ct-kanuni {
+      top: 880px;
+      font-size: 150px;
+    }
+    #ct-band {
+      position: absolute;
+      left: 0;
+      top: 716px;
+      width: 1080px;
+      height: 128px;
+      background: #0a0d17;
+      border-top: 4px solid #e2b04a;
+      border-bottom: 4px solid #e2b04a;
+    }
+    .ct-band-text {
+      position: absolute;
+      left: 0;
+      top: 716px;
+      width: 1080px;
+      height: 128px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Oswald", sans-serif;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    #ct-q {
+      font-size: 56px;
+      color: #f6ecd9;
+    }
+    #ct-cta {
+      font-size: 70px;
+      color: #e2b04a;
+      gap: 22px;
+    }
+    #ct-cta svg {
+      width: 74px;
+      height: 66px;
+    }
+  </style>
+  <div id="root" data-composition-id="cta" data-width="1080" data-height="1920">
+    <div id="ct-top" class="ct-half"></div>
+    <div id="ct-bot" class="ct-half"></div>
+    <div id="ct-fatih" class="ct-name">FATİH</div>
+    <div id="ct-kanuni" class="ct-name">KANUNİ</div>
+    <div id="ct-band"></div>
+    <div id="ct-q" class="ct-band-text">Sen ne düşünüyorsun?</div>
+    <div id="ct-cta" class="ct-band-text">
+      <svg viewBox="0 0 74 66" fill="none" stroke="#e2b04a" stroke-width="5" stroke-linejoin="round">
+        <path d="M8 6 H66 A4 4 0 0 1 70 10 V44 A4 4 0 0 1 66 48 H30 L14 62 V48 H8 A4 4 0 0 1 4 44 V10 A4 4 0 0 1 8 6 Z" />
+        <path d="M18 22 H56 M18 32 H44" />
+      </svg>
+      <span>Yorumlara yaz!</span>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Yarılar içeri kayar
+    tl.fromTo("#ct-top", { y: -780 }, { y: 0, duration: 0.45, ease: "power3.out" }, 0);
+    tl.fromTo("#ct-bot", { y: 1140 }, { y: 0, duration: 0.45, ease: "power3.out" }, 0);
+    tl.fromTo("#ct-fatih", { y: -300, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, 0.08);
+    tl.fromTo("#ct-kanuni", { y: 300, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, 0.08);
+    tl.fromTo("#ct-band", { scaleX: 0 }, { scaleX: 1, duration: 0.4, ease: "power3.out" }, 0.1);
+    tl.fromTo("#ct-q", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 0.3);
+    // "Fatih mi,"
+    tl.fromTo("#ct-fatih", { scale: 1 }, { scale: 1.12, duration: 0.18, ease: "power2.out" }, 1.79);
+    tl.to("#ct-fatih", { scale: 1, duration: 0.4, ease: "power2.inOut" }, 2.0);
+    // "Kanuni mi?"
+    tl.fromTo("#ct-kanuni", { scale: 1 }, { scale: 1.12, duration: 0.18, ease: "power2.out" }, 2.76);
+    tl.to("#ct-kanuni", { scale: 1, duration: 0.4, ease: "power2.inOut" }, 2.97);
+    // "Yorumlara yaz!"
+    tl.to("#ct-q", { opacity: 0, y: -16, duration: 0.18, ease: "power2.in" }, 3.02);
+    tl.fromTo("#ct-cta", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2.4)" }, 3.15);
+    tl.fromTo("#ct-cta", { y: 0 }, { y: -10, duration: 0.25, ease: "sine.inOut", yoyo: true, repeat: 3, immediateRender: false }, 3.7);
+    window.__timelines["cta"] = tl;
+  </script>
+</template>

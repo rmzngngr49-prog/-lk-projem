@@ -1,0 +1,127 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    #sc-pill {
+      position: absolute;
+      left: 230px;
+      top: 296px;
+      width: 620px;
+      height: 84px;
+      border-radius: 42px;
+      background: rgba(10, 13, 23, 0.85);
+      border: 3px solid #e2b04a;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+    }
+    .sc-name {
+      position: absolute;
+      top: 0;
+      height: 78px;
+      display: flex;
+      align-items: center;
+      font-family: "Oswald", sans-serif;
+      font-weight: 700;
+      font-size: 36px;
+      letter-spacing: 0.12em;
+      color: #f6ecd9;
+    }
+    #sc-nF {
+      left: 30px;
+    }
+    #sc-nK {
+      right: 30px;
+    }
+    .sc-dot {
+      display: inline-block;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      margin: 0 12px;
+    }
+    #sc-dF {
+      background: #c8384a;
+    }
+    #sc-dK {
+      background: #2a9b70;
+    }
+    .sc-box {
+      position: absolute;
+      top: 6px;
+      width: 60px;
+      height: 66px;
+      overflow: hidden;
+    }
+    #sc-boxF {
+      left: 220px;
+    }
+    #sc-boxK {
+      left: 334px;
+    }
+    #sc-colon {
+      position: absolute;
+      left: 280px;
+      top: 0;
+      width: 54px;
+      height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Oswald", sans-serif;
+      font-weight: 700;
+      font-size: 50px;
+      color: #e2b04a;
+    }
+    .sc-d {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 60px;
+      height: 66px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Oswald", sans-serif;
+      font-weight: 700;
+      font-size: 56px;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+      color: #e2b04a;
+    }
+  </style>
+  <div id="root" data-composition-id="score" data-width="1080" data-height="1920">
+    <div id="sc-pill" data-layout-allow-overflow>
+      <div id="sc-nF" class="sc-name">FATİH<span id="sc-dF" class="sc-dot"></span></div>
+      <div id="sc-boxF" class="sc-box">
+        <div id="sc-f0" class="sc-d">0</div>
+        <div id="sc-f1" class="sc-d">1</div>
+        <div id="sc-f2" class="sc-d">2</div>
+      </div>
+      <div id="sc-colon">:</div>
+      <div id="sc-boxK" class="sc-box">
+        <div id="sc-k0" class="sc-d">0</div>
+        <div id="sc-k1" class="sc-d">1</div>
+      </div>
+      <div id="sc-nK" class="sc-name"><span id="sc-dK" class="sc-dot"></span>KANUNİ</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#sc-pill", { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0.3);
+    // Başlangıç: 0 görünür, diğerleri aşağıda bekler
+    tl.set(["#sc-f1", "#sc-f2", "#sc-k1"], { y: 70, opacity: 0 }, 0);
+    const roll = (out, inn, at) => {
+      tl.to(out, { y: -70, opacity: 0, duration: 0.35, ease: "power3.inOut" }, at);
+      tl.to(inn, { y: 0, opacity: 1, duration: 0.35, ease: "power3.inOut" }, at);
+      tl.to("#sc-pill", { scale: 1.08, duration: 0.12, ease: "power2.out" }, at + 0.1);
+      tl.to("#sc-pill", { scale: 1, duration: 0.3, ease: "power2.inOut" }, at + 0.22);
+    };
+    roll("#sc-f0", "#sc-f1", 14.25);
+    roll("#sc-f1", "#sc-f2", 23.51);
+    roll("#sc-k0", "#sc-k1", 39.3);
+    tl.to("#sc-pill", { opacity: 0, y: -30, duration: 0.3, ease: "power2.in" }, 52.0);
+    window.__timelines["score"] = tl;
+  </script>
+</template>

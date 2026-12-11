@@ -1,0 +1,178 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    #vd-head {
+      position: absolute;
+      left: 190px;
+      width: 700px;
+      top: 410px;
+      text-align: center;
+      font-family: "Oswald", sans-serif;
+      font-weight: 700;
+      font-size: 40px;
+      letter-spacing: 0.32em;
+      color: #e2b04a;
+    }
+    #vd-q {
+      position: absolute;
+      left: 190px;
+      width: 700px;
+      top: 470px;
+      text-align: center;
+      font-family: "Oswald", sans-serif;
+      font-weight: 700;
+      font-size: 62px;
+      text-transform: uppercase;
+      color: #f6ecd9;
+    }
+    #vd-rays {
+      position: absolute;
+      left: 90px;
+      top: 280px;
+      width: 900px;
+      height: 900px;
+      border-radius: 50%;
+      background: repeating-conic-gradient(rgba(226, 176, 74, 0.28) 0deg 6deg, transparent 6deg 18deg);
+      -webkit-mask-image: radial-gradient(circle, black 20%, transparent 68%);
+      mask-image: radial-gradient(circle, black 20%, transparent 68%);
+    }
+    #vd-name {
+      position: absolute;
+      left: 140px;
+      width: 800px;
+      top: 590px;
+      text-align: center;
+      font-family: "Oswald", sans-serif;
+      font-weight: 700;
+      font-size: 230px;
+      line-height: 1;
+      letter-spacing: 0.02em;
+      color: #e2b04a;
+      text-shadow: 0 0 60px rgba(226, 176, 74, 0.5), 0 10px 0 #5c0d18;
+    }
+    #vd-mtn {
+      position: absolute;
+      left: 180px;
+      top: 560px;
+      width: 680px;
+      height: 520px;
+      overflow: visible;
+    }
+    .vd-tag {
+      position: absolute;
+      font-family: "Oswald", sans-serif;
+      font-weight: 700;
+      color: #f6ecd9;
+      line-height: 1;
+    }
+    .vd-tag small {
+      display: block;
+      font-family: "Montserrat", sans-serif;
+      font-size: 28px;
+      letter-spacing: 0.16em;
+      color: #e2b04a;
+      margin-bottom: 8px;
+    }
+    #vd-peak {
+      left: 680px;
+      top: 560px;
+      width: 200px;
+      font-size: 50px;
+    }
+    #vd-peak2 {
+      left: 680px;
+      top: 560px;
+      width: 200px;
+      font-size: 40px;
+      color: #e2b04a;
+    }
+    #vd-base {
+      left: 60px;
+      top: 905px;
+      width: 260px;
+      font-size: 50px;
+    }
+    #vd-ist {
+      position: absolute;
+      left: 60px;
+      top: 1000px;
+      height: 48px;
+      padding: 0 20px;
+      border-radius: 24px;
+      background: linear-gradient(180deg, #f7d98a, #e2b04a 55%, #b8842a);
+      display: flex;
+      align-items: center;
+      font-family: "Montserrat", sans-serif;
+      font-weight: 800;
+      font-size: 28px;
+      color: #0a0d17;
+      white-space: nowrap;
+    }
+  </style>
+  <div id="root" data-composition-id="verdict" data-width="1080" data-height="1920">
+    <div id="vd-rays" data-layout-ignore></div>
+    <div id="vd-head">BİZİM GÖRÜŞÜMÜZ</div>
+    <div id="vd-q">Bizce kazanan</div>
+    <div id="vd-name">FATİH</div>
+
+    <svg id="vd-mtn" viewBox="0 0 680 520" data-layout-ignore>
+      <defs>
+        <linearGradient id="vd-mfill" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#1b7a55" />
+          <stop offset="1" stop-color="#0a2a1d" />
+        </linearGradient>
+      </defs>
+      <polygon id="vd-mbody" points="0,500 470,40 680,500" fill="url(#vd-mfill)" />
+      <polyline id="vd-medge" points="0,500 470,40 680,500" fill="none" stroke="#e2b04a" stroke-width="4"
+        stroke-linejoin="round" />
+      <polygon id="vd-snow" points="470,40 420,90 446,84 470,104 494,84 516,90" fill="#f6ecd9" />
+      <path id="vd-road" stroke-dasharray="700" stroke-dashoffset="700" d="M330 480 L450 410 L340 330 L460 250 L390 175 L470 44" fill="none"
+        stroke="#e2b04a" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+      <g id="vd-flag">
+        <line x1="470" y1="40" x2="470" y2="-40" stroke="#f6ecd9" stroke-width="4" />
+        <polygon points="472,-40 530,-26 472,-10" fill="#c8384a" />
+      </g>
+      <circle id="vd-start" cx="330" cy="480" r="16" fill="#e2b04a" />
+    </svg>
+
+    <div id="vd-peak" class="vd-tag"><small>ZİRVE</small>KANUNİ</div>
+    <div id="vd-peak2" class="vd-tag"><small>ZİRVE</small>MUHTEŞEM SÜLEYMAN</div>
+    <div id="vd-base" class="vd-tag"><small>YOLU AÇAN</small>FATİH</div>
+    <div id="vd-ist">İSTANBUL · 1453</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // "Peki bizim görüşümüz ne?"
+    tl.fromTo("#vd-head", { opacity: 0, scale: 1.8, y: 260 }, { opacity: 1, scale: 1, y: 0, duration: 0.5, ease: "power4.out" }, 0.0);
+    // "Bizce kazanan,"
+    tl.fromTo("#vd-q", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 1.87);
+    // "Fatih." — tek sefer, filmin zirvesi
+    tl.fromTo("#vd-rays", { opacity: 0, scale: 0.6, rotation: 0 }, { opacity: 1, scale: 1, rotation: 20, duration: 1.1, ease: "power3.out" }, 2.95);
+    tl.fromTo("#vd-name", { opacity: 0, scale: 2.4 }, { opacity: 1, scale: 1, duration: 0.3, ease: "power4.out" }, 2.95);
+    tl.fromTo("#vd-name", { y: 0 }, { y: 10, duration: 0.06, ease: "none", yoyo: true, repeat: 3 }, 3.25);
+    // Dağ çizimine geçiş
+    tl.to(["#vd-rays", "#vd-q"], { opacity: 0, duration: 0.3, ease: "power2.in" }, 3.95);
+    tl.to("#vd-name", { opacity: 0, scale: 0.6, y: -120, duration: 0.35, ease: "power3.in" }, 3.95);
+    tl.fromTo("#vd-mtn", { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 4.06);
+    tl.fromTo("#vd-flag", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(2)" }, 4.46);
+    // "Kanuni zirveye çıktı"
+    tl.fromTo("#vd-peak", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, 4.5);
+    // "ama o zirveye giden yolu Fatih açtı"
+    tl.fromTo("#vd-start", { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.3, ease: "back.out(3)" }, 6.0);
+    tl.fromTo("#vd-road", { strokeDashoffset: 700 }, { strokeDashoffset: 0, duration: 1.4, ease: "power1.inOut" }, 6.2);
+    tl.fromTo("#vd-base", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 7.5);
+    // "İstanbul olmasaydı,"
+    tl.fromTo("#vd-ist", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.2)" }, 8.85);
+    // "Muhteşem Süleyman da olmazdı."
+    tl.to("#vd-peak", { opacity: 0, duration: 0.2 }, 10.0);
+    tl.fromTo("#vd-peak2", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, 10.03);
+    tl.to("#vd-road", { stroke: "#fff1c4", duration: 0.25, yoyo: true, repeat: 1 }, 10.03);
+    // Çıkış
+    tl.to(["#vd-head", "#vd-mtn", "#vd-peak2", "#vd-base", "#vd-ist"], { opacity: 0, duration: 0.3, ease: "power2.in" }, 11.7);
+    window.__timelines["verdict"] = tl;
+  </script>
+</template>

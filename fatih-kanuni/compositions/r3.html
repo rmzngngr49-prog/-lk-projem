@@ -1,0 +1,199 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    .rd-label {
+      position: absolute;
+      left: 190px;
+      width: 700px;
+      top: 390px;
+      text-align: center;
+      font-family: "Oswald", sans-serif;
+      font-weight: 700;
+      font-size: 40px;
+      letter-spacing: 0.32em;
+      color: #e2b04a;
+    }
+    .rd-q {
+      position: absolute;
+      left: 190px;
+      width: 700px;
+      top: 446px;
+      text-align: center;
+      font-family: "Oswald", sans-serif;
+      font-weight: 700;
+      font-size: 64px;
+      line-height: 1.08;
+      text-transform: uppercase;
+      color: #f6ecd9;
+    }
+    .col {
+      position: absolute;
+      top: 640px;
+      width: 300px;
+      height: 440px;
+    }
+    #r3-colF {
+      left: 222px;
+    }
+    #r3-colK {
+      left: 558px;
+    }
+    .cname {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 300px;
+      text-align: center;
+      font-family: "Oswald", sans-serif;
+      font-weight: 700;
+      font-size: 44px;
+      letter-spacing: 0.12em;
+      color: #f6ecd9;
+    }
+    .card {
+      position: absolute;
+      left: 10px;
+      width: 280px;
+      height: 166px;
+      border-radius: 18px;
+      background: rgba(10, 13, 23, 0.72);
+      border: 2px solid rgba(226, 176, 74, 0.45);
+    }
+    .card.c1 {
+      top: 72px;
+    }
+    .card.c2 {
+      top: 254px;
+    }
+    .card svg {
+      position: absolute;
+      left: 104px;
+      top: 14px;
+      width: 72px;
+      height: 63px;
+    }
+    .card .t {
+      position: absolute;
+      left: 0;
+      top: 86px;
+      width: 280px;
+      text-align: center;
+      font-family: "Oswald", sans-serif;
+      font-weight: 700;
+      font-size: 34px;
+      line-height: 1;
+      color: #f6ecd9;
+    }
+    .card .s {
+      position: absolute;
+      left: 0;
+      top: 124px;
+      width: 280px;
+      text-align: center;
+      font-family: "Montserrat", sans-serif;
+      font-weight: 700;
+      font-size: 28px;
+      letter-spacing: 0.08em;
+      color: #e2b04a;
+    }
+    .win {
+      position: absolute;
+      left: 60px;
+      top: -46px;
+      width: 180px;
+      height: 40px;
+      border-radius: 6px;
+      background: linear-gradient(180deg, #f7d98a, #e2b04a 55%, #b8842a);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Oswald", sans-serif;
+      font-weight: 700;
+      font-size: 28px;
+      letter-spacing: 0.2em;
+      color: #0a0d17;
+      box-shadow: 0 8px 30px rgba(226, 176, 74, 0.5);
+    }
+    .glow {
+      position: absolute;
+      left: -10px;
+      top: -24px;
+      width: 320px;
+      height: 466px;
+      border-radius: 28px;
+      border: 3px solid #e2b04a;
+      background: radial-gradient(ellipse at 50% 30%, rgba(226, 176, 74, 0.22), transparent 70%);
+    }
+  </style>
+  <div id="root" data-composition-id="r3" data-width="1080" data-height="1920">
+    <div id="r3-label" class="rd-label">3. RAUNT</div>
+    <div id="r3-q" class="rd-q">Geride bıraktığı<br />eserler</div>
+
+    <div id="r3-colF" class="col" data-layout-allow-overlap>
+      <div id="r3-nameF" class="cname">FATİH</div>
+      <div id="r3-cardF1" class="card c1">
+        <svg viewBox="0 0 80 70" fill="none" stroke="#e2b04a" stroke-width="3" stroke-linejoin="round">
+          <path d="M10 62 V26 L18 14 L26 26 V62 M26 36 H54 M54 62 V26 L62 14 L70 26 V62 M6 62 H74 M33 62 V48 A7 7 0 0 1 47 48 V62" />
+        </svg>
+        <div class="t">Topkapı Sarayı</div>
+        <div class="s">1459</div>
+      </div>
+      <div id="r3-cardF2" class="card c2">
+        <svg viewBox="0 0 80 70" fill="none" stroke="#e2b04a" stroke-width="3" stroke-linejoin="round">
+          <path d="M18 62 V42 H62 V62 Z M22 42 A18 18 0 0 1 58 42 M40 24 V14 M8 62 V22 L10 14 L12 22 V62 M72 62 V22 L70 14 L68 22 V62 M4 62 H76" />
+        </svg>
+        <div class="t">Fatih Camii</div>
+        <div class="s">1470</div>
+      </div>
+    </div>
+
+    <div id="r3-colK" class="col" data-layout-allow-overlap>
+      <div id="r3-glowK" class="glow"></div>
+      <div id="r3-nameK" class="cname">KANUNİ</div>
+      <div id="r3-cardK1" class="card c1">
+        <svg viewBox="0 0 80 70" fill="none" stroke="#e2b04a" stroke-width="3" stroke-linejoin="round">
+          <path d="M16 62 V40 H64 V62 Z M20 40 A20 20 0 0 1 60 40 M40 20 V10 M28 40 A6 6 0 0 1 40 40 M40 40 A6 6 0 0 1 52 40 M6 62 V20 L8 10 L10 20 V62 M74 62 V20 L72 10 L70 20 V62 M2 62 H78" />
+        </svg>
+        <div id="r3-t-sul" class="t">Süleymaniye Camii</div>
+        <div id="r3-s-sinan" class="s">MİMAR SİNAN</div>
+      </div>
+      <div id="r3-cardK2" class="card c2">
+        <svg viewBox="0 0 80 70" fill="none" stroke="#e2b04a" stroke-width="3" stroke-linejoin="round">
+          <path d="M18 12 H60 A8 8 0 0 1 60 28 H22 M22 12 A6 6 0 0 0 22 24 V60 H62 V28 M30 36 H54 M30 44 H54 M30 52 H46" />
+        </svg>
+        <div class="t">Kanunnameler</div>
+        <div class="s">YÜZYILLARCA</div>
+      </div>
+      <div id="r3-winK" class="win">KAZANAN</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const pop = (sel, at) =>
+      tl.fromTo(sel, { opacity: 0, y: 40, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: "back.out(1.8)" }, at);
+    tl.fromTo("#r3-label", { opacity: 0, scale: 1.8, y: 260 }, { opacity: 1, scale: 1, y: 0, duration: 0.5, ease: "power4.out" }, 0.0);
+    tl.fromTo("#r3-q", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 1.16);
+    // Fatih
+    tl.fromTo("#r3-colF", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 2.95);
+    tl.fromTo("#r3-nameF", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 2.95);
+    pop("#r3-cardF1", 3.75);
+    pop("#r3-cardF2", 4.92);
+    // Kanuni
+    tl.fromTo("#r3-colK", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 7.02);
+    tl.fromTo("#r3-nameK", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 7.02);
+    pop("#r3-cardK1", 7.7);
+    tl.fromTo("#r3-t-sul", { opacity: 0.25 }, { opacity: 1, duration: 0.25 }, 8.62);
+    tl.fromTo("#r3-t-sul", { scale: 1 }, { scale: 1.08, duration: 0.12, ease: "power2.out" }, 8.62);
+    tl.to("#r3-t-sul", { scale: 1, duration: 0.3, ease: "power2.inOut" }, 8.74);
+    pop("#r3-cardK2", 11.24);
+    // Kazanan: Kanuni
+    tl.fromTo("#r3-glowK", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.35, ease: "power3.out" }, 14.85);
+    tl.fromTo("#r3-winK", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.5)" }, 14.85);
+    tl.to("#r3-colF", { opacity: 0.35, duration: 0.4, ease: "power2.out" }, 14.85);
+    tl.to(["#r3-label", "#r3-q", "#r3-colF", "#r3-colK"], { opacity: 0, y: -40, duration: 0.25, ease: "power2.in", stagger: 0.03 }, 15.5);
+    window.__timelines["r3"] = tl;
+  </script>
+</template>

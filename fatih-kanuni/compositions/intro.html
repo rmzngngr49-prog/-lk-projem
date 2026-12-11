@@ -1,0 +1,163 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    .in-half {
+      position: absolute;
+      left: 0;
+      width: 1080px;
+    }
+    #in-top {
+      top: 0;
+      height: 780px;
+      background: linear-gradient(180deg, #5c0d18 0%, var(--fatih-color, #9e1b2c) 100%);
+    }
+    #in-bot {
+      top: 780px;
+      height: 1140px;
+      background: linear-gradient(180deg, var(--kanuni-color, #11694a) 0%, #06321f 100%);
+    }
+    .in-name {
+      position: absolute;
+      left: 0;
+      width: 1080px;
+      text-align: center;
+      font-family: "Oswald", sans-serif;
+      font-weight: 700;
+      color: #f6ecd9;
+      letter-spacing: 0.02em;
+      line-height: 1;
+    }
+    #in-fatih {
+      top: 390px;
+      font-size: 170px;
+      text-shadow: 0 10px 40px rgba(0, 0, 0, 0.45);
+    }
+    #in-fatih-sub,
+    #in-kanuni-sub {
+      position: absolute;
+      left: 0;
+      width: 1080px;
+      text-align: center;
+      font-family: "Montserrat", sans-serif;
+      font-weight: 700;
+      font-size: 34px;
+      letter-spacing: 0.18em;
+      color: #e2b04a;
+    }
+    #in-fatih-sub {
+      top: 590px;
+    }
+    #in-kanuni {
+      top: 866px;
+      font-size: 150px;
+      text-shadow: 0 10px 40px rgba(0, 0, 0, 0.45);
+    }
+    #in-kanuni-sub {
+      top: 1030px;
+    }
+    #in-band {
+      position: absolute;
+      left: 0;
+      top: 716px;
+      width: 1080px;
+      height: 128px;
+      background: #0a0d17;
+      border-top: 4px solid #e2b04a;
+      border-bottom: 4px solid #e2b04a;
+    }
+    #in-vs {
+      position: absolute;
+      left: 450px;
+      top: 690px;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #f7d98a 0%, #e2b04a 45%, #a8771f 100%);
+      box-shadow: 0 0 0 8px #0a0d17, 0 0 0 12px #e2b04a, 0 12px 50px rgba(226, 176, 74, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Playfair Display", serif;
+      font-style: italic;
+      font-weight: 900;
+      font-size: 92px;
+      color: #0a0d17;
+    }
+    .in-band-text {
+      position: absolute;
+      left: 0;
+      top: 716px;
+      width: 1080px;
+      height: 128px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Oswald", sans-serif;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    #in-feel {
+      font-size: 64px;
+      color: #b9b2a4;
+    }
+    #in-feel-strike {
+      position: absolute;
+      left: 250px;
+      top: 778px;
+      width: 580px;
+      height: 8px;
+      background: #d23a4b;
+      transform-origin: left center;
+    }
+    #in-num {
+      font-size: 84px;
+      letter-spacing: 0.12em;
+      color: #e2b04a;
+    }
+  </style>
+  <div id="root" data-composition-id="intro" data-width="1080" data-height="1920">
+    <div id="in-top" class="in-half"></div>
+    <div id="in-bot" class="in-half"></div>
+    <div id="in-fatih" class="in-name">FATİH</div>
+    <div id="in-fatih-sub">1451 – 1481</div>
+    <div id="in-kanuni" class="in-name">KANUNİ</div>
+    <div id="in-kanuni-sub">1520 – 1566</div>
+    <div id="in-band"></div>
+    <div id="in-vs">vs</div>
+    <div id="in-feel" class="in-band-text">Duygularla değil</div>
+    <div id="in-feel-strike"></div>
+    <div id="in-num" class="in-band-text">Rakamlarla</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Kare 0 zaten dolu: isimler ve VS ekranda, sadece hafifçe yerine oturur
+    tl.fromTo("#in-fatih", { x: -40 }, { x: 0, duration: 0.9, ease: "power3.out" }, 0);
+    tl.fromTo("#in-kanuni", { x: 40 }, { x: 0, duration: 0.9, ease: "power3.out" }, 0);
+    tl.fromTo("#in-vs", { scale: 1.08, rotation: -8 }, { scale: 1, rotation: 0, duration: 0.7, ease: "back.out(2)" }, 0);
+    // "Kanuni mi?" vurgusu
+    tl.fromTo("#in-kanuni", { scale: 1 }, { scale: 1.06, duration: 0.18, ease: "power2.out" }, 1.05);
+    tl.to("#in-kanuni", { scale: 1, duration: 0.35, ease: "power2.inOut" }, 1.25);
+    tl.fromTo("#in-fatih", { scale: 1 }, { scale: 1.06, duration: 0.18, ease: "power2.out" }, 0.02);
+    tl.to("#in-fatih", { scale: 1, duration: 0.35, ease: "power2.inOut" }, 0.22);
+    // VS çekilir, "Duygularla değil" gelir ve üstü çizilir
+    tl.to("#in-vs", { scale: 0, opacity: 0, duration: 0.25, ease: "back.in(2)" }, 2.2);
+    tl.fromTo("#in-feel", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.25, ease: "power3.out" }, 2.44);
+    tl.fromTo("#in-feel-strike", { scaleX: 0 }, { scaleX: 1, duration: 0.35, ease: "power2.inOut" }, 2.95);
+    tl.to(["#in-feel", "#in-feel-strike"], { opacity: 0, y: -16, duration: 0.2, ease: "power2.in" }, 3.5);
+    // "Rakamlarla" damga gibi iner
+    tl.fromTo("#in-num", { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: 0.28, ease: "power4.out" }, 3.69);
+    tl.fromTo("#in-num", { scale: 1 }, { scale: 1.06, duration: 1.2, ease: "power1.out", immediateRender: false }, 3.97);
+    // Çıkış
+    tl.to("#in-top", { y: -780, duration: 0.45, ease: "power3.in" }, 5.0);
+    tl.to("#in-bot", { y: 1140, duration: 0.45, ease: "power3.in" }, 5.0);
+    tl.to(["#in-fatih", "#in-fatih-sub"], { y: -500, opacity: 0, duration: 0.4, ease: "power3.in" }, 5.0);
+    tl.to(["#in-kanuni", "#in-kanuni-sub"], { y: 500, opacity: 0, duration: 0.4, ease: "power3.in" }, 5.0);
+    tl.to(["#in-band", "#in-num"], { opacity: 0, duration: 0.3, ease: "power2.in" }, 5.1);
+    window.__timelines["intro"] = tl;
+  </script>
+</template>
